@@ -38,8 +38,11 @@ type EmployeeAuthResult struct {
 }
 
 // SelfieCheckinInput represents an employee selfie + GPS attendance submission.
+// Username and password must match a row in the employee list (birth date + phone).
 type SelfieCheckinInput struct {
 	NomorKaryawan string   `json:"nomorKaryawan"`
+	Username      string   `json:"username"`
+	Password      string   `json:"password"`
 	TipeAbsen     string   `json:"tipeAbsen"` // "Masuk" or "Pulang"
 	Latitude      *float64 `json:"latitude"`
 	Longitude     *float64 `json:"longitude"`
@@ -106,6 +109,23 @@ func normalizePhoneDigits(raw string) string {
 		}
 	}
 	return digits.String()
+}
+
+// matchRegisteredEmployee finds a karyawan whose birth date and phone match the login.
+func matchRegisteredEmployee(employees []Employee, username, password string) (Employee, bool) {
+	userDigits := formatDOBToDDMMYYYY(username)
+	passDigits := normalizePhoneDigits(password)
+	if len(userDigits) != 8 || passDigits == "" {
+		return Employee{}, false
+	}
+	for _, emp := range employees {
+		empDob := formatDOBToDDMMYYYY(emp.TanggalLahir)
+		empPhone := normalizePhoneDigits(emp.NomorHP)
+		if empDob != "" && empPhone != "" && empDob == userDigits && empPhone == passDigits {
+			return emp, true
+		}
+	}
+	return Employee{}, false
 }
 
 func haversineMeters(lat1, lon1, lat2, lon2 float64) float64 {
@@ -210,15 +230,11 @@ func (s *Store) LoginEmployee(in EmployeeLoginInput) (EmployeeAuthResult, error)
 		office = *db.OfficeConfig
 	}
 
-	for _, emp := range db.Employees {
-		empDob := formatDOBToDDMMYYYY(emp.TanggalLahir)
-		empPhone := normalizePhoneDigits(emp.NomorHP)
-		if empDob != "" && empPhone != "" && empDob == userDigits && empPhone == passDigits {
-			return EmployeeAuthResult{
-				Employee: emp,
-				Office:   office,
-			}, nil
-		}
+	if emp, ok := matchRegisteredEmployee(db.Employees, in.Username, in.Password); ok {
+		return EmployeeAuthResult{
+			Employee: emp,
+			Office:   office,
+		}, nil
 	}
 
 	return EmployeeAuthResult{}, &APIError{
@@ -227,12 +243,8 @@ func (s *Store) LoginEmployee(in EmployeeLoginInput) (EmployeeAuthResult, error)
 	}
 }
 
-// SubmitSelfieAttendance validates a face photo and GPS distance (< 20m from head office) before recording attendance.
+// SubmitSelfieAttendance validates a registered employee, a face photo, and GPS distance from the head office.
 func (s *Store) SubmitSelfieAttendance(in SelfieCheckinInput) (AttendanceResult, error) {
-	key, err := validateNonEmpty(in.NomorKaryawan, "Nomor Karyawan")
-	if err != nil {
-		return AttendanceResult{}, err
-	}
 	foto := strings.TrimSpace(in.FotoWajah)
 	if foto == "" || !strings.HasPrefix(foto, "data:image/") {
 		return AttendanceResult{}, &APIError{
@@ -272,11 +284,17 @@ func (s *Store) SubmitSelfieAttendance(in SelfieCheckinInput) (AttendanceResult,
 		return AttendanceResult{}, err
 	}
 
-	empIdx := findEmployeeIndex(db.Employees, key)
-	if empIdx == -1 {
+	emp, ok := matchRegisteredEmployee(db.Employees, in.Username, in.Password)
+	if !ok {
 		return AttendanceResult{}, &APIError{
-			StatusCode: http.StatusNotFound,
-			Message:    fmt.Sprintf(`Karyawan "%s" tidak ditemukan.`, key),
+			StatusCode: http.StatusUnauthorized,
+			Message:    "Absensi ditolak. Hanya karyawan yang terdaftar (tanggal lahir dan nomor HP di daftar karyawan) yang dapat melakukan absensi.",
+		}
+	}
+	if strings.TrimSpace(in.NomorKaryawan) != "" && !strings.EqualFold(strings.TrimSpace(in.NomorKaryawan), emp.NomorKaryawan) {
+		return AttendanceResult{}, &APIError{
+			StatusCode: http.StatusForbidden,
+			Message:    "Nomor karyawan tidak sesuai dengan akun yang login. Absensi hanya berlaku untuk karyawan tersebut.",
 		}
 	}
 
@@ -310,10 +328,9 @@ func (s *Store) SubmitSelfieAttendance(in SelfieCheckinInput) (AttendanceResult,
 
 	note := strings.TrimSpace(in.Keterangan)
 	if note == "" {
-		note = fmt.Sprintf("Absen %s via Selfie & GPS (%.1f m)", tipe, roundedDist)
+		note = fmt.Sprintf("Absen %s via foto wajah & Google Maps (%.1f m)", tipe, roundedDist)
 	}
 
-	emp := db.Employees[empIdx]
 	rec := Attendance{
 		ID:            newUUID(),
 		NomorKaryawan: emp.NomorKaryawan,

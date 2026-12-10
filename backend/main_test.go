@@ -449,21 +449,67 @@ func TestEmployeeLoginAndSelfieGPSAttendance(t *testing.T) {
 		t.Fatalf("expected 400 when missing face photo, got %d", noPhoto.Code)
 	}
 
+	// Unregistered credentials are rejected even if a real employee number is sent
+	unknown := doRequest(t, h, http.MethodPost, "/api/attendance/selfie", map[string]any{
+		"nomorKaryawan": "CBD-500",
+		"username":      "01011990",
+		"password":      "081200000000",
+		"tipeAbsen":     "Masuk",
+		"latitude":      -6.224600,
+		"longitude":     106.809600,
+		"fotoWajah":     "data:image/jpeg;base64,/9j/4AAQSkZJRg==",
+	})
+	if unknown.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401 for unregistered employee, got %d: %s", unknown.Code, unknown.Body.String())
+	}
+
 	// GPS > 20m away (~111m south) rejected
 	farGPS := doRequest(t, h, http.MethodPost, "/api/attendance/selfie", map[string]any{
 		"nomorKaryawan": "CBD-500",
+		"username":      "17081995",
+		"password":      "081299998888",
 		"tipeAbsen":     "Masuk",
 		"latitude":      -6.225600,
 		"longitude":     106.809600,
 		"fotoWajah":     "data:image/jpeg;base64,/9j/4AAQSkZJRg==",
 	})
 	if farGPS.Code != http.StatusBadRequest {
-		t.Fatalf("expected 400 when distance >= 20m, got %d", farGPS.Code)
+		t.Fatalf("expected 400 when distance >= 20m, got %d: %s", farGPS.Code, farGPS.Body.String())
 	}
 
-	// GPS < 20m away (~5m away) with selfie photo succeeds
+	// Logged-in employee cannot submit attendance as someone else
+	otherRes := doRequest(t, h, http.MethodPost, "/api/employees", map[string]any{
+		"nomorKaryawan": "CBD-501",
+		"namaKaryawan":  "Eka Putra",
+		"jabatan":       "Staff",
+		"divisi":        "HRD",
+		"gaji":          7000000,
+		"tunjangan":     1000000,
+		"sisaCuti":      12,
+		"tanggalLahir":  "1992-01-02",
+		"nomorHp":       "081211119999",
+	})
+	if otherRes.Code != http.StatusCreated {
+		t.Fatalf("expected 201 for second employee, got %d: %s", otherRes.Code, otherRes.Body.String())
+	}
+	impersonate := doRequest(t, h, http.MethodPost, "/api/attendance/selfie", map[string]any{
+		"nomorKaryawan": "CBD-501",
+		"username":      "17081995",
+		"password":      "081299998888",
+		"tipeAbsen":     "Masuk",
+		"latitude":      -6.224640,
+		"longitude":     106.809620,
+		"fotoWajah":     "data:image/jpeg;base64,/9j/4AAQSkZJRg==",
+	})
+	if impersonate.Code != http.StatusForbidden {
+		t.Fatalf("expected 403 when checking in as another employee, got %d: %s", impersonate.Code, impersonate.Body.String())
+	}
+
+	// GPS < 20m away (~5m away) with selfie photo succeeds for the registered employee
 	nearGPS := doRequest(t, h, http.MethodPost, "/api/attendance/selfie", map[string]any{
 		"nomorKaryawan": "CBD-500",
+		"username":      "17081995",
+		"password":      "081299998888",
 		"tipeAbsen":     "Masuk",
 		"latitude":      -6.224640,
 		"longitude":     106.809620,

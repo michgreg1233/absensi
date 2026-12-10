@@ -1,17 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { formatDisplayDate } from '../utils/format';
-
-function haversineMeters(lat1, lon1, lat2, lon2) {
-  const R = 6371000;
-  const toRad = (deg) => (deg * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c;
-}
+import { haversineMeters, parseGoogleMapsCoords } from '../utils/maps';
+import OfficeMap from './OfficeMap';
 
 export default function SelfieAttendanceSection({
   officeConfig,
@@ -22,6 +12,7 @@ export default function SelfieAttendanceSection({
   onNotify,
 }) {
   const [loggedEmployee, setLoggedEmployee] = useState(null);
+  const [sessionCreds, setSessionCreds] = useState(null);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
@@ -35,6 +26,8 @@ export default function SelfieAttendanceSection({
     maxRadiusMeters: '20',
   });
   const [savingOffice, setSavingOffice] = useState(false);
+  const [placeQuery, setPlaceQuery] = useState('');
+  const [searchingPlace, setSearchingPlace] = useState(false);
 
   // Selfie camera & photo
   const videoRef = useRef(null);
@@ -179,6 +172,7 @@ export default function SelfieAttendanceSection({
       const res = await onLoginEmployee({ username, password });
       if (res?.employee) {
         setLoggedEmployee(res.employee);
+        setSessionCreds({ username: username.trim(), password });
         setPassword('');
         requestGPS();
       }
@@ -190,9 +184,50 @@ export default function SelfieAttendanceSection({
   function handleLogout() {
     stopCamera();
     setLoggedEmployee(null);
+    setSessionCreds(null);
     setFotoWajah('');
     setGpsCoords(null);
     setKeterangan('');
+  }
+
+  function applyOfficeCoords(lat, lng) {
+    setOfficeForm((prev) => ({
+      ...prev,
+      latitude: Number(lat).toFixed(6),
+      longitude: Number(lng).toFixed(6),
+    }));
+  }
+
+  async function handleSearchPlace(e) {
+    e.preventDefault();
+    const query = placeQuery.trim();
+    if (!query) return;
+
+    const parsed = parseGoogleMapsCoords(query);
+    if (parsed) {
+      applyOfficeCoords(parsed.lat, parsed.lng);
+      onNotify('Koordinat dari tautan Google Maps diterapkan ke titik kantor.', 'info');
+      return;
+    }
+
+    setSearchingPlace(true);
+    try {
+      const res = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`,
+        { headers: { Accept: 'application/json' } }
+      );
+      const data = await res.json();
+      if (!data?.[0]) {
+        onNotify('Lokasi tidak ditemukan. Tempel tautan Google Maps atau klik peta.', 'error');
+        return;
+      }
+      applyOfficeCoords(data[0].lat, data[0].lon);
+      onNotify('Titik kantor diarahkan ke hasil pencarian.', 'info');
+    } catch {
+      onNotify('Pencarian lokasi gagal. Periksa koneksi, lalu coba lagi.', 'error');
+    } finally {
+      setSearchingPlace(false);
+    }
   }
 
   async function handleSaveOffice(e) {
@@ -246,6 +281,8 @@ export default function SelfieAttendanceSection({
     try {
       const ok = await onSubmitSelfie({
         nomorKaryawan: loggedEmployee.nomorKaryawan,
+        username: sessionCreds?.username || '',
+        password: sessionCreds?.password || '',
         tipeAbsen,
         latitude: gpsCoords.latitude,
         longitude: gpsCoords.longitude,
@@ -265,15 +302,17 @@ export default function SelfieAttendanceSection({
     <div className="selfie-page">
       {/* Head Office Coordinates Bar */}
       <section className="panel-card" style={{ marginBottom: 20 }}>
-        <div className="panel-header" style={{ marginBottom: showOfficePanel ? 16 : 0 }}>
+        <div className="panel-header" style={{ marginBottom: 16 }}>
           <div>
             <h2>{officeConfig?.namaKantor || 'Kantor Pusat PT CBD Indonesia'}</h2>
             <p className="panel-desc">
-              Koordinat Pusat:{' '}
+              Titik kantor di Google Maps:{' '}
               <code>
-                {officeConfig ? `${officeConfig.latitude.toFixed(6)}, ${officeConfig.longitude.toFixed(6)}` : '-'}
+                {officeConfig
+                  ? `${Number(officeConfig.latitude).toFixed(6)}, ${Number(officeConfig.longitude).toFixed(6)}`
+                  : '-'}
               </code>{' '}
-              · Batas Jarak Absensi: <strong>&lt; {maxRadius} meter</strong>
+              · Absensi diterima jika jarak karyawan <strong>&lt; {maxRadius} meter</strong>
             </p>
           </div>
           <button
@@ -281,12 +320,20 @@ export default function SelfieAttendanceSection({
             className="btn btn-secondary"
             onClick={() => setShowOfficePanel((v) => !v)}
           >
-            {showOfficePanel ? 'Tutup Pengaturan GPS' : 'Atur Titik Kantor Pusat'}
+            {showOfficePanel ? 'Tutup Pengaturan' : 'Atur Titik Kantor Pusat'}
           </button>
         </div>
 
+        <OfficeMap
+          latitude={showOfficePanel ? officeForm.latitude : officeConfig?.latitude}
+          longitude={showOfficePanel ? officeForm.longitude : officeConfig?.longitude}
+          radiusMeters={showOfficePanel ? officeForm.maxRadiusMeters : maxRadius}
+          interactive={showOfficePanel}
+          onPick={applyOfficeCoords}
+        />
+
         {showOfficePanel && (
-          <form className="stack-form" onSubmit={handleSaveOffice}>
+          <form className="stack-form" style={{ marginTop: 16 }} onSubmit={handleSaveOffice}>
             <div className="form-row-3">
               <div className="form-field">
                 <label htmlFor="officeName">Nama Kantor</label>
@@ -322,18 +369,58 @@ export default function SelfieAttendanceSection({
               </div>
             </div>
 
+            <div className="form-field">
+              <label htmlFor="officeRadius">Batas jarak absensi (meter)</label>
+              <input
+                id="officeRadius"
+                type="number"
+                min="1"
+                max="1000"
+                step="1"
+                required
+                value={officeForm.maxRadiusMeters}
+                onChange={(e) => setOfficeForm((p) => ({ ...p, maxRadiusMeters: e.target.value }))}
+              />
+              <small className="field-hint">
+                Karyawan hanya bisa absen jika jarak GPS-nya lebih kecil dari angka ini.
+              </small>
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="placeQuery">Cari tempat atau tempel tautan Google Maps</label>
+              <div className="header-actions place-search-row">
+                <input
+                  id="placeQuery"
+                  type="text"
+                  value={placeQuery}
+                  onChange={(e) => setPlaceQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleSearchPlace(e);
+                    }
+                  }}
+                  placeholder="Contoh: Sudirman Jakarta, atau https://maps.google.com/..."
+                />
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  disabled={searchingPlace}
+                  onClick={handleSearchPlace}
+                >
+                  {searchingPlace ? 'Mencari...' : 'Terapkan'}
+                </button>
+              </div>
+            </div>
+
             <div className="form-actions">
               <button
                 type="button"
                 className="btn btn-secondary"
                 onClick={() =>
                   requestGPS((coords) => {
-                    setOfficeForm((p) => ({
-                      ...p,
-                      latitude: coords.latitude.toFixed(6),
-                      longitude: coords.longitude.toFixed(6),
-                    }));
-                    onNotify('Koordinat GPS Anda saat ini diisi ke form Kantor Pusat.', 'info');
+                    applyOfficeCoords(coords.latitude, coords.longitude);
+                    onNotify('Koordinat GPS Anda saat ini diisi ke titik kantor pusat.', 'info');
                   })
                 }
               >
@@ -352,10 +439,11 @@ export default function SelfieAttendanceSection({
           <div className="panel-header">
             <div>
               <h2>Login Karyawan</h2>
-              <p className="panel-desc">
-                Masuk menggunakan <strong>Tanggal+Bulan+Tahun Lahir</strong> sebagai username dan{' '}
-                <strong>Nomor Handphone</strong> sebagai password.
-              </p>
+                <p className="panel-desc">
+                  Hanya karyawan yang ada di daftar karyawan. Username adalah{' '}
+                  <strong>Tanggal+Bulan+Tahun Lahir</strong> dan password adalah{' '}
+                  <strong>Nomor Handphone</strong> yang tersimpan di data karyawan.
+                </p>
             </div>
           </div>
 
@@ -525,6 +613,13 @@ export default function SelfieAttendanceSection({
                   </div>
                 )}
                 {gpsError && <small className="error-text">{gpsError}</small>}
+
+                <OfficeMap
+                  latitude={officeConfig?.latitude}
+                  longitude={officeConfig?.longitude}
+                  radiusMeters={maxRadius}
+                  employeePosition={gpsCoords}
+                />
               </div>
 
               {/* 3. Tipe & Kirim */}

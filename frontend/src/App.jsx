@@ -52,8 +52,8 @@ const MENU_ITEMS = [
   },
   {
     id: 'absensi-gps',
-    label: 'Absensi Selfie & GPS',
-    desc: 'Login, Foto Wajah & GPS < 20m',
+    label: 'Absensi',
+    desc: 'Google Maps, Foto Wajah & Jarak',
   },
 ];
 
@@ -386,7 +386,7 @@ export default function App() {
   async function handleSubmitSelfieAttendance(payload) {
     try {
       await submitSelfieAttendance(payload);
-      showToast('Absensi Selfie & GPS berhasil dicatat!', 'success');
+      showToast('Absensi wajah dan jarak ke kantor berhasil dicatat.', 'success');
       await refreshAll();
       return true;
     } catch (err) {

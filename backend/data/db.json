@@ -1,0 +1,1584 @@
+{
+  "employees": [
+    {
+      "nomorKaryawan": "CBD-001",
+      "namaKaryawan": "Budi Santoso",
+      "jabatan": "Software Engineer",
+      "divisi": "IT \u0026 Engineering",
+      "gaji": 12000000,
+      "tunjangan": 2500000,
+      "sisaCuti": 12,
+      "tanggalLahir": "1994-05-15",
+      "nomorHp": "081211110001"
+    },
+    {
+      "nomorKaryawan": "CBD-002",
+      "namaKaryawan": "Siti Rahmawati",
+      "jabatan": "HR Specialist",
+      "divisi": "HRD",
+      "gaji": 8500000,
+      "tunjangan": 1500000,
+      "sisaCuti": 10,
+      "tanggalLahir": "1996-08-22",
+      "nomorHp": "081211110002"
+    },
+    {
+      "nomorKaryawan": "CBD-003",
+      "namaKaryawan": "Andi Wijaya",
+      "jabatan": "Finance Analyst",
+      "divisi": "Finance",
+      "gaji": 9500000,
+      "tunjangan": 1800000,
+      "sisaCuti": 8,
+      "tanggalLahir": "1993-11-04",
+      "nomorHp": "081211110003"
+    },
+    {
+      "nomorKaryawan": "CBD-004",
+      "namaKaryawan": "Dewi Lestari",
+      "jabatan": "Digital Marketing Lead",
+      "divisi": "Marketing",
+      "gaji": 10500000,
+      "tunjangan": 2000000,
+      "sisaCuti": 11,
+      "tanggalLahir": "1995-02-19",
+      "nomorHp": "081211110004"
+    },
+    {
+      "nomorKaryawan": "CBD-005",
+      "namaKaryawan": "Rizky Pratama",
+      "jabatan": "Operations Coordinator",
+      "divisi": "Operasional",
+      "gaji": 7800000,
+      "tunjangan": 1200000,
+      "sisaCuti": 5,
+      "tanggalLahir": "1997-07-09",
+      "nomorHp": "081211110005"
+    },
+    {
+      "nomorKaryawan": "CBD-006",
+      "namaKaryawan": "Michael Gregory",
+      "jabatan": "IT Staff",
+      "divisi": "IT \u0026 Engineering",
+      "gaji": 2600000,
+      "tunjangan": 1400000,
+      "sisaCuti": 0,
+      "tanggalLahir": "2001-11-25",
+      "nomorHp": "082113560127"
+    }
+  ],
+  "attendance": [
+    {
+      "id": "57409d93-f18f-4c8a-bd52-5a892cd4e3b9",
+      "nomorKaryawan": "CBD-001",
+      "tanggal": "2026-12-10",
+      "status": "Hadir",
+      "jamMasuk": "08:30",
+      "jamPulang": "17:30",
+      "keterangan": "WFO tepat waktu",
+      "createdAt": "2026-12-10T02:44:15Z"
+    },
+    {
+      "id": "14579476-272c-45cb-bfa2-d73715200620",
+      "nomorKaryawan": "CBD-002",
+      "tanggal": "2026-12-10",
+      "status": "Hadir",
+      "jamMasuk": "08:45",
+      "jamPulang": "17:30",
+      "keterangan": "Onboarding karyawan baru",
+      "createdAt": "2026-12-10T02:44:15Z"
+    }
+  ],
+  "profile": {
+    "namaLengkap": "Admin Operasional CBD",
+    "email": "admin.hr@cbd-corp.id",
+    "nomorKaryawan": "CBD-002",
+    "jabatan": "HR \u0026 General Affairs Lead",
+    "divisi": "HRD \u0026 GA",
+    "perusahaan": "PT CBD Indonesia",
+    "telepon": "+62 812-3456-7890",
+    "alamat": "Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan",
+    "bio": "Mengelola data absensi, kompensasi karyawan, serta inventaris aset perusahaan.",
+    "updatedAt": "2026-12-10T03:00:57Z"
+  },
+  "officeConfig": {
+    "namaKantor": "Kantor Pusat PT CBD Indonesia",
+    "latitude": -6.2246,
+    "longitude": 106.8096,
+    "maxRadiusMeters": 20,
+    "updatedAt": "2026-12-10T03:18:22Z"
+  },
+  "inventoryCategories": [
+    {
+      "id": "JNS-ELK",
+      "nama": "Elektronik \u0026 Komputer",
+      "deskripsi": "Perangkat kerja IT seperti laptop, monitor, dan aksesoris elektronik."
+    },
+    {
+      "id": "JNS-KTR",
+      "nama": "Perlengkapan Kantor",
+      "deskripsi": "Furnitur, meja kerja, kursi ergonomis, dan peralatan ruang rapat."
+    },
+    {
+      "id": "JNS-NET",
+      "nama": "Jaringan \u0026 Infrastruktur",
+      "deskripsi": "Perangkat jaringan kantor seperti router, switch, dan access point."
+    },
+    {
+      "id": "JNS-ATK",
+      "nama": "ATK \u0026 Consumables",
+      "deskripsi": "Alat tulis kantor, kertas cetak, dan perlengkapan habis pakai."
+    }
+  ],
+  "inventoryItems": [
+    {
+      "kodeBarang": "INV-ELK-001",
+      "categoryId": "JNS-ELK",
+      "namaBarang": "Laptop ThinkPad X1 Carbon",
+      "stok": 12,
+      "satuan": "Unit",
+      "kondisi": "Baik",
+      "lokasi": "Ruang IT Lt. 3",
+      "penanggungJawab": "Budi Santoso",
+      "keterangan": "Laptop operasional tim engineering",
+      "units": [
+        {
+          "unitCode": "INV-ELK-001-001",
+          "kondisi": "Baik",
+          "lokasi": "Ruang IT Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-001-002",
+          "kondisi": "Baik",
+          "lokasi": "Ruang IT Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-001-003",
+          "kondisi": "Baik",
+          "lokasi": "Ruang IT Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-001-004",
+          "kondisi": "Baik",
+          "lokasi": "Ruang IT Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-001-005",
+          "kondisi": "Baik",
+          "lokasi": "Ruang IT Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-001-006",
+          "kondisi": "Baik",
+          "lokasi": "Ruang IT Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-001-007",
+          "kondisi": "Baik",
+          "lokasi": "Ruang IT Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-001-008",
+          "kondisi": "Baik",
+          "lokasi": "Ruang IT Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-001-009",
+          "kondisi": "Baik",
+          "lokasi": "Ruang IT Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-001-010",
+          "kondisi": "Baik",
+          "lokasi": "Ruang IT Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-001-011",
+          "kondisi": "Baik",
+          "lokasi": "Ruang IT Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-001-012",
+          "kondisi": "Baik",
+          "lokasi": "Ruang IT Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        }
+      ],
+      "updatedAt": "2026-12-10T03:00:57Z"
+    },
+    {
+      "kodeBarang": "INV-ELK-002",
+      "categoryId": "JNS-ELK",
+      "namaBarang": "Monitor Dell 27 Inch 4K",
+      "stok": 18,
+      "satuan": "Unit",
+      "kondisi": "Baik",
+      "lokasi": "Area Kerja Lt. 2 \u0026 3",
+      "penanggungJawab": "Budi Santoso",
+      "keterangan": "Monitor eksternal workstation",
+      "units": [
+        {
+          "unitCode": "INV-ELK-002-001",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-002",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-003",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-004",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-005",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-006",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-007",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-008",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-009",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-010",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-011",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-012",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-013",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-014",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-015",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-016",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-017",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-002-018",
+          "kondisi": "Baik",
+          "lokasi": "Area Kerja Lt. 2 \u0026 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        }
+      ],
+      "updatedAt": "2026-12-10T03:00:57Z"
+    },
+    {
+      "kodeBarang": "INV-ELK-003",
+      "categoryId": "JNS-ELK",
+      "namaBarang": "Printer LaserJet Pro M404dn",
+      "stok": 3,
+      "satuan": "Unit",
+      "kondisi": "Perlu Perbaikan",
+      "lokasi": "Ruang Administrasi Lt. 1",
+      "penanggungJawab": "Siti Rahmawati",
+      "keterangan": "1 unit perlu penggantian roller kertas",
+      "units": [
+        {
+          "unitCode": "INV-ELK-003-001",
+          "kondisi": "Perlu Perbaikan",
+          "lokasi": "Ruang Administrasi Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-003-002",
+          "kondisi": "Perlu Perbaikan",
+          "lokasi": "Ruang Administrasi Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ELK-003-003",
+          "kondisi": "Perlu Perbaikan",
+          "lokasi": "Ruang Administrasi Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        }
+      ],
+      "updatedAt": "2026-12-10T03:00:57Z"
+    },
+    {
+      "kodeBarang": "INV-KTR-001",
+      "categoryId": "JNS-KTR",
+      "namaBarang": "Kursi Kerja Ergonomis Mesh",
+      "stok": 35,
+      "satuan": "Unit",
+      "kondisi": "Baik",
+      "lokasi": "Seluruh Lantai Kantor",
+      "penanggungJawab": "Rizky Pratama",
+      "keterangan": "Kursi standar karyawan tetap",
+      "units": [
+        {
+          "unitCode": "INV-KTR-001-001",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-002",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-003",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-004",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-005",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-006",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-007",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-008",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-009",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-010",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-011",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-012",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-013",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-014",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-015",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-016",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-017",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-018",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-019",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-020",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-021",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-022",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-023",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-024",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-025",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-026",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-027",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-028",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-029",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-030",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-031",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-032",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-033",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-034",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-001-035",
+          "kondisi": "Baik",
+          "lokasi": "Seluruh Lantai Kantor",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        }
+      ],
+      "updatedAt": "2026-12-10T03:00:57Z"
+    },
+    {
+      "kodeBarang": "INV-KTR-002",
+      "categoryId": "JNS-KTR",
+      "namaBarang": "Meja Meeting Kayu Solid 8 Kursi",
+      "stok": 4,
+      "satuan": "Unit",
+      "kondisi": "Baik",
+      "lokasi": "Ruang Rapat Utama",
+      "penanggungJawab": "Rizky Pratama",
+      "keterangan": "Dilengkapi stop kontak tanam",
+      "units": [
+        {
+          "unitCode": "INV-KTR-002-001",
+          "kondisi": "Baik",
+          "lokasi": "Ruang Rapat Utama",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-002-002",
+          "kondisi": "Baik",
+          "lokasi": "Ruang Rapat Utama",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-002-003",
+          "kondisi": "Baik",
+          "lokasi": "Ruang Rapat Utama",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-KTR-002-004",
+          "kondisi": "Baik",
+          "lokasi": "Ruang Rapat Utama",
+          "pemegang": "Rizky Pratama",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        }
+      ],
+      "updatedAt": "2026-12-10T03:00:57Z"
+    },
+    {
+      "kodeBarang": "INV-NET-001",
+      "categoryId": "JNS-NET",
+      "namaBarang": "Router MikroTik RB4011",
+      "stok": 4,
+      "satuan": "Unit",
+      "kondisi": "Baik",
+      "lokasi": "Server Room Lt. 3",
+      "penanggungJawab": "Budi Santoso",
+      "keterangan": "Gateway utama jaringan kantor",
+      "units": [
+        {
+          "unitCode": "INV-NET-001-001",
+          "kondisi": "Baik",
+          "lokasi": "Server Room Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-NET-001-002",
+          "kondisi": "Baik",
+          "lokasi": "Server Room Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-NET-001-003",
+          "kondisi": "Baik",
+          "lokasi": "Server Room Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-NET-001-004",
+          "kondisi": "Baik",
+          "lokasi": "Server Room Lt. 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        }
+      ],
+      "updatedAt": "2026-12-10T03:00:57Z"
+    },
+    {
+      "kodeBarang": "INV-NET-002",
+      "categoryId": "JNS-NET",
+      "namaBarang": "Access Point UniFi U6 Pro",
+      "stok": 8,
+      "satuan": "Unit",
+      "kondisi": "Baik",
+      "lokasi": "Plafon Lt. 1 - 3",
+      "penanggungJawab": "Budi Santoso",
+      "keterangan": "Wi-Fi internal karyawan \u0026 tamu",
+      "units": [
+        {
+          "unitCode": "INV-NET-002-001",
+          "kondisi": "Baik",
+          "lokasi": "Plafon Lt. 1 - 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-NET-002-002",
+          "kondisi": "Baik",
+          "lokasi": "Plafon Lt. 1 - 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-NET-002-003",
+          "kondisi": "Baik",
+          "lokasi": "Plafon Lt. 1 - 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-NET-002-004",
+          "kondisi": "Baik",
+          "lokasi": "Plafon Lt. 1 - 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-NET-002-005",
+          "kondisi": "Baik",
+          "lokasi": "Plafon Lt. 1 - 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-NET-002-006",
+          "kondisi": "Baik",
+          "lokasi": "Plafon Lt. 1 - 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-NET-002-007",
+          "kondisi": "Baik",
+          "lokasi": "Plafon Lt. 1 - 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-NET-002-008",
+          "kondisi": "Baik",
+          "lokasi": "Plafon Lt. 1 - 3",
+          "pemegang": "Budi Santoso",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        }
+      ],
+      "updatedAt": "2026-12-10T03:00:57Z"
+    },
+    {
+      "kodeBarang": "INV-ATK-001",
+      "categoryId": "JNS-ATK",
+      "namaBarang": "Kertas HVS A4 80gr",
+      "stok": 45,
+      "satuan": "Rim",
+      "kondisi": "Baik",
+      "lokasi": "Gudang ATK Lt. 1",
+      "penanggungJawab": "Siti Rahmawati",
+      "keterangan": "Stok operasional bulanan",
+      "units": [
+        {
+          "unitCode": "INV-ATK-001-001",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-002",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-003",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-004",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-005",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-006",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-007",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-008",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-009",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-010",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-011",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-012",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-013",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-014",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-015",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-016",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-017",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-018",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-019",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-020",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-021",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-022",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-023",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-024",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-025",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-026",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-027",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-028",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-029",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-030",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-031",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-032",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-033",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-034",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-035",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-036",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-037",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-038",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-039",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-040",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-041",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-042",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-043",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-044",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-001-045",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        }
+      ],
+      "updatedAt": "2026-12-10T03:00:57Z"
+    },
+    {
+      "kodeBarang": "INV-ATK-002",
+      "categoryId": "JNS-ATK",
+      "namaBarang": "Spidol Whiteboard Hitam \u0026 Biru",
+      "stok": 60,
+      "satuan": "Pcs",
+      "kondisi": "Baik",
+      "lokasi": "Gudang ATK Lt. 1",
+      "penanggungJawab": "Siti Rahmawati",
+      "keterangan": "Untuk ruang meeting \u0026 training",
+      "units": [
+        {
+          "unitCode": "INV-ATK-002-001",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-002",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-003",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-004",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-005",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-006",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-007",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-008",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-009",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-010",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-011",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-012",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-013",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-014",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-015",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-016",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-017",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-018",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-019",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-020",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-021",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-022",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-023",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-024",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-025",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-026",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-027",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-028",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-029",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-030",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-031",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-032",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-033",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-034",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-035",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-036",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-037",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-038",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-039",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-040",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-041",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-042",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-043",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-044",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-045",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-046",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-047",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-048",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-049",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-050",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-051",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-052",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-053",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-054",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-055",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-056",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-057",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-058",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-059",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        },
+        {
+          "unitCode": "INV-ATK-002-060",
+          "kondisi": "Baik",
+          "lokasi": "Gudang ATK Lt. 1",
+          "pemegang": "Siti Rahmawati",
+          "updatedAt": "2026-12-10T03:05:42Z"
+        }
+      ],
+      "updatedAt": "2026-12-10T03:00:57Z"
+    }
+  ]
+}
